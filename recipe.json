@@ -1,0 +1,67 @@
+{
+  "id": "apick-page-change-monitor",
+  "bin": "page-change-monitor",
+  "title": "웹페이지 변경 감시",
+  "description": "URL 의 본문 지문을 저장해 두고, 다음 실행 때 내용이 바뀐 페이지만 알려 줍니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_reader",
+      "params": {
+        "url": "{input}",
+        "format": "markdown"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "URL",
+      "path": [
+        "$input"
+      ]
+    },
+    {
+      "name": "제목",
+      "path": [
+        "title"
+      ]
+    },
+    {
+      "name": "본문 지문",
+      "path": [
+        "markdown",
+        "content"
+      ],
+      "fmt": "sha8"
+    },
+    {
+      "name": "글자 수",
+      "path": [
+        "markdown",
+        "content"
+      ],
+      "fmt": "len"
+    }
+  ],
+  "summary": [
+    {
+      "type": "changed",
+      "title": "변경·신규 페이지"
+    }
+  ],
+  "watch": {
+    "key": [
+      "URL"
+    ],
+    "fields": [
+      "본문 지문"
+    ],
+    "markFirstRun": true
+  }
+}

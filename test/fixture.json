@@ -1,0 +1,36 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "https://example.com/notice"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/web_reader": {
+      "title": "공지",
+      "markdown": "# 공지\n내용 v1",
+      "cost": 20
+    }
+  },
+  "expect": {
+    "제목": "공지"
+  },
+  "expectedRows": [
+    {
+      "입력값": "https://example.com/notice",
+      "URL": "https://example.com/notice",
+      "제목": "공지",
+      "본문 지문": "a0ca2e72",
+      "글자 수": 10,
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/web_reader"
+  ],
+  "expectedFirstParams": {
+    "url": "https://example.com/notice",
+    "format": "markdown"
+  }
+}

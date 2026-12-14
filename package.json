@@ -1,0 +1,25 @@
+{
+  "name": "apick-page-change-monitor",
+  "version": "1.0.0",
+  "description": "웹페이지 변경 감시 — URL 의 본문 지문을 저장해 두고, 다음 실행 때 내용이 바뀐 페이지만 알려 줍니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "page-change-monitor": "bin/page-change-monitor.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/page-change-monitor.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "web",
+    "monitoring"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
